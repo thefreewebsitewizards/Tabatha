@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact Norris Protection</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4FB3E0",
+                        "primary-hover": "#3a9ac4",
+                        "navy-dark": "#1b304b",
+                        "accent": "#4FB3E0",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#15191e",
+                        "surface-dark": "#15191e",
+                        "surface-card": "#2b3440",
+                        "surface-border": "#2b3440",
+                        "text-main": "#ffffff",
+                        "text-muted": "#9eabbd",
+                        "text-secondary": "#9eabbd"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #15191e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2b3440;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b4655;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-x-hidden min-h-screen flex flex-col">
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-surface-dark/90 backdrop-blur-md border-b border-surface-border">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<a class="flex items-center gap-3 text-white group" href="index.html">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 6.44366C19.5418 6.44366 15.4203 7.06909 12.343 8.13948C10.8137 8.67141 9.43325 9.3505 8.39581 10.2036C7.37223 11.0454 6.44365 12.2684 6.44365 13.8546V34.1455C6.44365 36.1078 7.84205 37.5042 9.20848 38.3869C10.6502 39.3182 12.5808 40.0389 14.7429 40.5551C17.4164 41.1934 20.6027 41.5564 24 41.5564C27.3973 41.5564 30.5836 41.1934 33.2571 40.5551C35.4192 40.0389 37.3498 39.3182 38.7915 38.3869C40.158 37.5042 41.5563 36.1078 41.5563 34.1455V13.8546C41.5563 12.2684 40.6278 11.0454 39.6042 10.2036C38.5667 9.3505 37.1863 8.67141 35.657 8.13948C32.5797 7.06909 28.4582 6.44366 24 6.44366ZM24 10.4437C28.1333 10.4437 31.79 11.0295 34.343 11.9175C35.6288 12.3647 36.5266 12.8516 37.0635 13.2931C37.4333 13.5973 37.5287 13.7876 37.5515 13.8519C37.5251 13.9271 37.3796 14.246 36.621 14.7361C35.702 15.3298 34.2508 15.9145 32.3283 16.3735C29.9993 16.9296 27.1288 17.2655 24 17.2655C20.8712 17.2655 18.0007 16.9296 15.6717 16.3735C13.7492 15.9145 12.298 15.3298 11.379 14.7361C10.6203 14.246 10.4749 13.9271 10.4485 13.8519C10.4713 13.7876 10.5667 13.5973 10.9365 13.2931C11.4734 12.8516 12.3712 12.3647 13.657 11.9175C16.2099 11.0295 19.8667 10.4437 24 10.4437Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-white text-xl font-bold tracking-tight uppercase">Norris Protection</h2>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="services.html">Services</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="index.html#about">About Us</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="index.html#careers">Careers</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="contact.html">Contact</a>
+</nav>
+<div class="hidden md:flex">
+<button class="bg-primary hover:bg-primary-hover transition-colors text-white text-sm font-bold py-2.5 px-5 rounded-lg shadow-[0_0_15px_rgba(79,179,224,0.3)]" data-href="contact.html#proposal">
+                    Get a Quote
+                </button>
+</div>
+<button aria-controls="mobile-menu" aria-expanded="false" class="md:hidden text-white" data-mobile-menu-toggle>
+<span class="material-symbols-outlined" data-mobile-menu-icon="open">menu</span>
+<span class="material-symbols-outlined hidden" data-mobile-menu-icon="close">close</span>
+</button>
+</div>
+<div class="md:hidden hidden border-t border-surface-border bg-surface-dark/95" id="mobile-menu">
+<nav class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-4">
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="services.html">Services</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="index.html#about">About Us</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="index.html#careers">Careers</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="contact.html">Contact</a>
+<button class="bg-primary hover:bg-primary-hover transition-colors text-white text-sm font-bold py-2.5 px-5 rounded-lg shadow-[0_0_15px_rgba(79,179,224,0.3)] w-full whitespace-nowrap" data-href="contact.html#proposal">
+                    Get a Quote
+                </button>
+</nav>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center justify-start py-8 px-4 md:px-10 lg:px-40 pt-28">
+<!-- Hero Text -->
+<div class="w-full max-w-[1200px] mb-12 mt-4">
+<h1 class="text-white text-4xl md:text-5xl font-black leading-[1.1] tracking-[-0.033em] mb-4">
+                Secure Your Assets Today.<br/>
+<span class="text-text-secondary font-medium text-2xl md:text-3xl">Professional private security services in Houston.</span>
+</h1>
+</div>
+<div class="w-full max-w-[1200px] grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
+<!-- LEFT COLUMN: Contact Info & Trust -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<!-- Contact Methods Card -->
+<div class="flex flex-col gap-2">
+<h3 class="text-white text-xl font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-accent">contact_support</span>
+                        Contact Information
+                    </h3>
+<!-- Address -->
+<a class="group flex items-start gap-4 bg-surface-card/50 hover:bg-surface-card border border-transparent hover:border-surface-card/80 transition-all rounded-xl p-4" href="https://www.google.com/maps/search/?api=1&query=123%20Security%20Blvd%2C%20Suite%20400%2C%20Houston%2C%20TX%2077002" rel="noreferrer" target="_blank">
+<div class="text-white flex items-center justify-center rounded-lg bg-navy-dark shrink-0 size-12">
+<span class="material-symbols-outlined">map</span>
+</div>
+<div class="flex flex-col justify-center pt-0.5">
+<p class="text-white text-base font-bold leading-normal">Our Office</p>
+<p class="text-text-secondary text-sm font-normal leading-relaxed">
+                                123 Security Blvd, Suite 400<br/>Houston, TX 77002
+                            </p>
+</div>
+</a>
+<!-- Phone (24/7) -->
+<a class="group flex items-center justify-between gap-4 bg-surface-card/50 hover:bg-surface-card border border-transparent hover:border-surface-card/80 transition-all rounded-xl p-4 cursor-pointer" href="tel:+15551234567">
+<div class="flex items-center gap-4">
+<div class="text-white flex items-center justify-center rounded-lg bg-navy-dark shrink-0 size-12">
+<span class="material-symbols-outlined">phone_in_talk</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-white text-base font-bold leading-normal">24/7 Dispatch</p>
+<p class="text-accent text-lg font-bold leading-normal font-display">(555) 123-4567</p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-2 bg-[#0bda5e]/10 px-2 py-1 rounded-full border border-[#0bda5e]/20">
+<div class="size-2 rounded-full bg-[#0bda5e] animate-pulse"></div>
+<span class="text-[#0bda5e] text-xs font-bold uppercase tracking-wide">Live</span>
+</div>
+</a>
+<!-- Email -->
+<a class="group flex items-start gap-4 bg-surface-card/50 hover:bg-surface-card border border-transparent hover:border-surface-card/80 transition-all rounded-xl p-4 cursor-pointer" href="mailto:contact@norrisprotection.com">
+<div class="text-white flex items-center justify-center rounded-lg bg-navy-dark shrink-0 size-12">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div class="flex flex-col justify-center pt-0.5">
+<p class="text-white text-base font-bold leading-normal">Email Inquiries</p>
+<p class="text-text-secondary text-sm font-normal leading-normal">contact@norrisprotection.com</p>
+</div>
+</a>
+</div>
+<!-- Compliance & License Badge -->
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-br from-navy-dark to-[#0f1d2e] p-6 border border-primary/30 shadow-lg shadow-black/20">
+<div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-white/5 rounded-full blur-2xl"></div>
+<div class="relative z-10 flex flex-col gap-3">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-white text-3xl">verified_user</span>
+<h4 class="text-white font-bold text-lg">State Licensed</h4>
+</div>
+<p class="text-gray-300 text-sm leading-relaxed">
+                            Norris Protection Security LLC is fully licensed and insured by the Texas Department of Public Safety.
+                        </p>
+<div class="inline-flex items-center gap-2 mt-2 bg-black/30 w-fit px-3 py-1.5 rounded-md border border-white/10">
+<span class="text-gray-400 text-xs uppercase tracking-wider font-bold">License #</span>
+<span class="text-white font-mono text-sm tracking-wide">C26206601</span>
+</div>
+</div>
+</div>
+<!-- Map Integration (Visual Placeholder) -->
+<div class="relative w-full h-48 rounded-xl overflow-hidden border border-[#2b3440] group">
+<div class="absolute inset-0 bg-navy-dark/20 mix-blend-overlay z-10 pointer-events-none"></div>
+<img alt="Dark styled map of Houston city streets" class="w-full h-full object-cover opacity-60 grayscale group-hover:scale-105 transition-transform duration-700" data-alt="Dark styled map of Houston city streets" data-location="Houston, TX" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu0_yuqS9Vjclg6P7uvRhWEiscKKT7OiH7lIDEMcOiSXVfvtmAFOl7YhedDtBkhm7TOStGoylh6msCUhPd8W3EMsK7tta-3z5bjwm_iR7B8AXTi4wigOow11B6At3TduP6lQYWR_3iCIc5lz9mpGQuf8w1uMFK_Z0vZOqJbLOrSfV12ZbLRNzotUWfvitoW3UUBKqZfJv0r6iCJy6izjfW5rat6Nmbr__2hFU5WHS57NACgNmU6ucrc4mAL_dRjOcQsDMRNTT1OQ"/>
+<div class="absolute bottom-3 left-3 z-20 bg-background-dark/90 backdrop-blur-sm px-3 py-1 rounded-md border border-white/10 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-accent text-sm">location_on</span>
+<span class="text-xs font-bold text-white">Houston HQ</span>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Quote Form -->
+<div class="lg:col-span-7">
+<div class="bg-surface-card rounded-2xl p-6 md:p-8 shadow-2xl shadow-black/40 border border-[#364150] scroll-mt-28" id="proposal">
+<div class="mb-8">
+<h2 class="text-white text-2xl md:text-3xl font-bold mb-2">Request a Proposal</h2>
+<p class="text-text-secondary">Fill out the form below and our security dispatch team will review your request within 2 hours.</p>
+</div>
+<form class="space-y-6" id="proposalForm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Name -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-text-secondary" for="name">Full Name</label>
+<input class="w-full bg-background-dark border border-[#364150] rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all" id="name" placeholder="John Doe" required="" type="text"/>
+</div>
+<!-- Company -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-text-secondary" for="company">Company Name <span class="text-gray-600 font-normal">(Optional)</span></label>
+<input class="w-full bg-background-dark border border-[#364150] rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all" id="company" placeholder="Norris Corp" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Email -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-text-secondary" for="email">Email Address</label>
+<input class="w-full bg-background-dark border border-[#364150] rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all" id="email" placeholder="john@example.com" required="" type="email"/>
+</div>
+<!-- Phone -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-text-secondary" for="phone">Phone Number</label>
+<input class="w-full bg-background-dark border border-[#364150] rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all" id="phone" placeholder="(555) 000-0000" required="" type="tel"/>
+</div>
+</div>
+<!-- Service Type -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-text-secondary" for="service">Service of Interest</label>
+<div class="relative">
+<select class="w-full appearance-none bg-background-dark border border-[#364150] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all" id="service" required="">
+<option disabled="" selected="" value="">Select a service type...</option>
+<option value="armed-patrol">Armed Patrol</option>
+<option value="unarmed-security">Unarmed Security Guard</option>
+<option value="corporate">Corporate Event Security</option>
+<option value="residential">Residential Protection</option>
+<option value="compliance">Compliance Audit</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-text-secondary">
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Message -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-text-secondary" for="message">Project Details</label>
+<textarea class="w-full bg-background-dark border border-[#364150] rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition-all resize-none" id="message" placeholder="Describe your security needs, location details, and timeline..." required="" rows="4"></textarea>
+</div>
+<!-- Submit Button -->
+<button class="group relative w-full overflow-hidden rounded-lg bg-accent hover:bg-white hover:text-accent transition-colors duration-300 py-4 px-6 text-background-dark font-extrabold text-base tracking-wide uppercase shadow-lg shadow-accent/20" type="submit">
+<span class="relative z-10 flex items-center justify-center gap-2">
+                                Submit Inquiry
+                                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</span>
+</button>
+<p class="text-center text-xs text-text-secondary mt-4">
+                            By submitting this form, you agree to our <a class="underline hover:text-white" href="contact.html#privacy-policy">Privacy Policy</a>. Your data is encrypted and secure.
+                        </p>
+</form>
+</div>
+</div>
+</div>
+</main>
+<!-- Simple Footer -->
+<footer class="mt-auto w-full border-t border-[#2b3440] bg-[#111418] py-8">
+<div class="max-w-[1440px] mx-auto px-4 md:px-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-text-secondary text-sm">© 2024 Norris Protection Security LLC. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="text-text-secondary hover:text-white text-sm transition-colors" href="contact.html#privacy-policy">Privacy Policy</a>
+<a class="text-text-secondary hover:text-white text-sm transition-colors" href="contact.html#terms-of-service">Terms of Service</a>
+<a class="text-text-secondary hover:text-white text-sm transition-colors" href="contact.html#client-portal">Client Portal</a>
+</div>
+</div>
+</footer>
+<script>
+        (() => {
+            const enableDataHref = () => {
+                const elements = document.querySelectorAll("[data-href]");
+                elements.forEach((el) => {
+                    const href = el.getAttribute("data-href");
+                    if (!href) return;
+                    el.addEventListener("click", () => {
+                        window.location.href = href;
+                    });
+                    el.addEventListener("keydown", (e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            window.location.href = href;
+                        }
+                    });
+                    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+                    if (!el.hasAttribute("role")) el.setAttribute("role", "link");
+                });
+            };
+
+            const enableMobileMenu = () => {
+                const toggle = document.querySelector("[data-mobile-menu-toggle]");
+                const menu = document.getElementById("mobile-menu");
+                if (!toggle || !menu) return;
+
+                const setExpanded = (expanded) => {
+                    toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+                    const openIcon = toggle.querySelector('[data-mobile-menu-icon="open"]');
+                    const closeIcon = toggle.querySelector('[data-mobile-menu-icon="close"]');
+                    if (openIcon) openIcon.classList.toggle("hidden", expanded);
+                    if (closeIcon) closeIcon.classList.toggle("hidden", !expanded);
+                };
+
+                toggle.addEventListener("click", () => {
+                    const isHidden = menu.classList.contains("hidden");
+                    menu.classList.toggle("hidden", !isHidden);
+                    setExpanded(isHidden);
+                });
+
+                menu.querySelectorAll("a").forEach((link) => {
+                    link.addEventListener("click", () => {
+                        menu.classList.add("hidden");
+                        setExpanded(false);
+                    });
+                });
+            };
+
+            const enableProposalForm = () => {
+                const form = document.getElementById("proposalForm");
+                if (!form) return;
+
+                form.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById("name")?.value?.trim() ?? "";
+                    const email = document.getElementById("email")?.value?.trim() ?? "";
+                    const phone = document.getElementById("phone")?.value?.trim() ?? "";
+                    const service = document.getElementById("service")?.value?.trim() ?? "";
+                    const message = document.getElementById("message")?.value?.trim() ?? "";
+
+                    if (!name || !email || !phone || !service || !message) {
+                        alert("Please complete all required fields before submitting.");
+                        return;
+                    }
+
+                    alert("Thanks! Your inquiry has been submitted. Our team will reach out shortly.");
+                    form.reset();
+                    window.location.hash = "proposal";
+                });
+            };
+
+            const enablePrototypeLegalAlerts = () => {
+                const hash = (window.location.hash || "").toLowerCase();
+                const messageByHash = {
+                    "#privacy-policy": "Privacy Policy (prototype): This content will be provided for final release.",
+                    "#terms-of-service": "Terms of Service (prototype): This content will be provided for final release.",
+                    "#licensing": "Licensing (prototype): Licensing details will be provided for final release.",
+                    "#client-portal": "Client Portal (prototype): The portal is not included in this prototype.",
+                };
+
+                const showMessage = (h) => {
+                    const message = messageByHash[h];
+                    if (!message) return false;
+                    alert(message);
+                    history.replaceState(null, "", window.location.pathname);
+                    return true;
+                };
+
+                if (hash) showMessage(hash);
+
+                document.querySelectorAll("a[href*=\"#privacy-policy\"], a[href*=\"#terms-of-service\"], a[href*=\"#licensing\"], a[href*=\"#client-portal\"]").forEach((link) => {
+                    link.addEventListener("click", (e) => {
+                        const href = link.getAttribute("href") || "";
+                        const linkHash = href.includes("#") ? `#${href.split("#").pop()}`.toLowerCase() : "";
+                        if (!linkHash) return;
+                        if (!showMessage(linkHash)) return;
+                        e.preventDefault();
+                    });
+                });
+            };
+
+            enableDataHref();
+            enableMobileMenu();
+            enableProposalForm();
+            enablePrototypeLegalAlerts();
+        })();
+    </script>
+</body></html>

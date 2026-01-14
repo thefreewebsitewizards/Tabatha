@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Norris Protection - Professional Security Services</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4FB3E0", // Cyan/Blue accent for primary actions
+                        "primary-hover": "#3a9ac4",
+                        "navy-dark": "#1b304b", // Brand navy
+                        "surface-dark": "#15191e", // Main background
+                        "surface-card": "#1f252e", // Card background
+                        "surface-border": "#2b3440", // Borders
+                        "text-main": "#ffffff",
+                        "text-muted": "#9eabbd",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'linear-gradient(rgba(21, 25, 30, 0.7) 0%, rgba(21, 25, 30, 0.9) 100%)',
+                        'card-gradient': 'linear-gradient(180deg, rgba(31, 37, 46, 1) 0%, rgba(27, 48, 75, 0.2) 100%)',
+                    }
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .text-balance {
+                text-wrap: balance;
+            }
+        }
+        
+        body {
+            @apply font-display antialiased bg-surface-dark text-text-main;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-surface-dark/90 backdrop-blur-md border-b border-surface-border">
+<div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<a class="flex items-center gap-3 text-white group" href="index.html">
+<div class="size-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 6.44366C19.5418 6.44366 15.4203 7.06909 12.343 8.13948C10.8137 8.67141 9.43325 9.3505 8.39581 10.2036C7.37223 11.0454 6.44365 12.2684 6.44365 13.8546V34.1455C6.44365 36.1078 7.84205 37.5042 9.20848 38.3869C10.6502 39.3182 12.5808 40.0389 14.7429 40.5551C17.4164 41.1934 20.6027 41.5564 24 41.5564C27.3973 41.5564 30.5836 41.1934 33.2571 40.5551C35.4192 40.0389 37.3498 39.3182 38.7915 38.3869C40.158 37.5042 41.5563 36.1078 41.5563 34.1455V13.8546C41.5563 12.2684 40.6278 11.0454 39.6042 10.2036C38.5667 9.3505 37.1863 8.67141 35.657 8.13948C32.5797 7.06909 28.4582 6.44366 24 6.44366ZM24 10.4437C28.1333 10.4437 31.79 11.0295 34.343 11.9175C35.6288 12.3647 36.5266 12.8516 37.0635 13.2931C37.4333 13.5973 37.5287 13.7876 37.5515 13.8519C37.5251 13.9271 37.3796 14.246 36.621 14.7361C35.702 15.3298 34.2508 15.9145 32.3283 16.3735C29.9993 16.9296 27.1288 17.2655 24 17.2655C20.8712 17.2655 18.0007 16.9296 15.6717 16.3735C13.7492 15.9145 12.298 15.3298 11.379 14.7361C10.6203 14.246 10.4749 13.9271 10.4485 13.8519C10.4713 13.7876 10.5667 13.5973 10.9365 13.2931C11.4734 12.8516 12.3712 12.3647 13.657 11.9175C16.2099 11.0295 19.8667 10.4437 24 10.4437Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-white text-xl font-bold tracking-tight uppercase">Norris Protection</h2>
+</a>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="services.html">Services</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="index.html#about">About Us</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="index.html#careers">Careers</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="contact.html">Contact</a>
+</nav>
+<!-- CTA -->
+<div class="hidden md:flex">
+<button class="bg-primary hover:bg-primary-hover transition-colors text-white text-sm font-bold py-2.5 px-5 rounded-lg shadow-[0_0_15px_rgba(79,179,224,0.3)]" data-href="contact.html#proposal">
+                    Get a Quote
+                </button>
+</div>
+<!-- Mobile Menu Toggle -->
+<button aria-controls="mobile-menu" aria-expanded="false" class="md:hidden text-white" data-mobile-menu-toggle>
+<span class="material-symbols-outlined" data-mobile-menu-icon="open">menu</span>
+<span class="material-symbols-outlined hidden" data-mobile-menu-icon="close">close</span>
+</button>
+</div>
+<div class="md:hidden hidden border-t border-surface-border bg-surface-dark/95" id="mobile-menu">
+<nav class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-4">
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="services.html">Services</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="index.html#about">About Us</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="index.html#careers">Careers</a>
+<a class="text-text-muted hover:text-white text-sm font-medium transition-colors" href="contact.html">Contact</a>
+<button class="bg-primary hover:bg-primary-hover transition-colors text-white text-sm font-bold py-2.5 px-5 rounded-lg shadow-[0_0_15px_rgba(79,179,224,0.3)] w-full whitespace-nowrap" data-href="contact.html#proposal">
+                    Get a Quote
+                </button>
+</nav>
+</div>
+</header>
+<main class="flex-grow pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[600px] flex items-center justify-center overflow-hidden">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-[#111417]/80 z-10 mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dark via-transparent to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center bg-no-repeat saturate-0" data-alt="Houston skyline at night with modern skyscrapers and lights" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC-4Hw8dYnibzrHW4NSmOPg0PgA0RVK5PgIzrRnjL62VjlITE8ZU-rKBeGEmLAoTMcOy1w_mBnyVDfRB3YjCCMmvW8riPPd2zXcxbzYl9YFiWYOhvrvfDX-8OTSZOzjMCUKac8rrMfXt_LafEZHPdTkpJ2rxVW62KmpfQe9KBI19wYlhc1Iz03eZaeXDjC-1akbg-NjxI-pVkMcMuYYMUF28rrrLJgySvuJLry6_U5jQLqMqcw18IQjXN0ZODsH8xgupz9ih5_uhw");'>
+</div>
+</div>
+<!-- Hero Content -->
+<div class="relative z-20 w-full max-w-7xl mx-auto px-6 py-12 flex flex-col items-center text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-dark/50 border border-primary/30 text-primary text-xs font-bold tracking-wider uppercase mb-6 backdrop-blur-sm">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+                    Serving Houston Since 1993
+                </div>
+<h1 class="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-6 text-balance max-w-4xl">
+                    Professional Security <br class="hidden md:block"/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">Services You Can Trust</span>
+</h1>
+<p class="text-lg md:text-xl text-text-muted max-w-2xl mb-10 leading-relaxed text-balance">
+                    Providing elite protection for Houston's businesses and private assets. We deliver peace of mind through rigorous training and unwavering vigilance.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 w-full justify-center">
+<button class="bg-primary hover:bg-primary-hover text-white text-base font-bold py-3 px-8 rounded-lg shadow-[0_0_20px_rgba(79,179,224,0.4)] transition-all transform hover:scale-105" data-href="contact.html#proposal">
+                        Request a Proposal
+                    </button>
+<button class="bg-transparent hover:bg-white/5 border border-surface-border text-white text-base font-bold py-3 px-8 rounded-lg transition-colors flex items-center justify-center gap-2 group" data-href="index.html#services">
+<span>Our Services</span>
+<span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Trust Indicators Strip -->
+<section class="border-y border-surface-border bg-surface-card/50 backdrop-blur-sm">
+<div class="max-w-7xl mx-auto px-6 py-8">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 divide-y md:divide-y-0 md:divide-x divide-surface-border">
+<!-- Item 1 -->
+<div class="flex items-center justify-center gap-4 px-4 pt-4 md:pt-0">
+<div class="p-3 bg-navy-dark rounded-full text-primary">
+<span class="material-symbols-outlined text-2xl">verified_user</span>
+</div>
+<div class="flex flex-col">
+<h3 class="text-white font-bold text-lg">Fully Licensed</h3>
+<p class="text-text-muted text-sm">Texas DPS Compliance</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-center gap-4 px-4 pt-4 md:pt-0">
+<div class="p-3 bg-navy-dark rounded-full text-primary">
+<span class="material-symbols-outlined text-2xl">visibility</span>
+</div>
+<div class="flex flex-col">
+<h3 class="text-white font-bold text-lg">24/7 Supervision</h3>
+<p class="text-text-muted text-sm">Continuous Monitoring</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-center gap-4 px-4 pt-4 md:pt-0 pb-4 md:pb-0">
+<div class="p-3 bg-navy-dark rounded-full text-primary">
+<span class="material-symbols-outlined text-2xl">history</span>
+</div>
+<div class="flex flex-col">
+<h3 class="text-white font-bold text-lg">30+ Years</h3>
+<p class="text-text-muted text-sm">Proven Local Expertise</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-20 md:py-28 bg-surface-dark relative scroll-mt-28" id="about">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col lg:flex-row gap-16 items-center">
+<div class="w-full lg:w-1/2 flex flex-col gap-8">
+<div>
+<span class="text-primary font-bold tracking-widest uppercase text-sm mb-2 block">Who We Are</span>
+<h2 class="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-4">A Legacy of <br/><span class="text-primary">Uncompromising Protection</span></h2>
+<p class="text-text-muted text-lg leading-relaxed">
+                                We set the standard for training and supervision in the security industry. Our officers are more than just guards; they are highly trained professionals dedicated to your safety.
+                            </p>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<div>
+<h4 class="text-white font-bold text-lg">Rigorous Selection Process</h4>
+<p class="text-text-muted text-sm mt-1">We hire only the top 5% of applicants, ensuring integrity and capability.</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<div>
+<h4 class="text-white font-bold text-lg">Advanced Technology Integration</h4>
+<p class="text-text-muted text-sm mt-1">Utilizing real-time reporting and GPS tracking for total accountability.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full lg:w-1/2 relative">
+<div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-primary/30 rounded-tl-3xl"></div>
+<div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-primary/30 rounded-br-3xl"></div>
+<div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-video group">
+<div class="absolute inset-0 bg-navy-dark/40 mix-blend-color group-hover:bg-transparent transition-colors duration-500"></div>
+<div class="w-full h-full bg-cover bg-center" data-alt="Security professional monitoring surveillance screens in a dark room" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDJQt0FYseD9RFq_-qGaa_Kni-PPj89Flz-5ARUKU0HKjNdBx4k0FhqxVNwZd_COue9DaXljB6ctle5w6gPLwHgPAXyMY6KFMK1Z_M_rMg-O1VrizHTo_Bh_sfO0L1lFLV-gEczEP1V31I9vrUkkyHA514QMMtrTIcwUIscaFp2WtbHo1UwNqKOdKSCMTPOtpIPUqtm1pq8IBkqSvVOcqBc0Q45p7w0xCf5bBgSsc3zaJT6gVQp1PkO84Vcl9sU8mnmjCJIc1CuSg");'>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="py-20 bg-[#12151a]" id="services">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+<div>
+<span class="text-primary font-bold tracking-widest uppercase text-sm mb-2 block">Our Expertise</span>
+<h2 class="text-3xl md:text-4xl font-extrabold text-white">Comprehensive Security Solutions</h2>
+</div>
+<a class="text-white font-medium hover:text-primary transition-colors flex items-center gap-2" href="services.html">
+                        View All Services <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Service Card 1 -->
+<div class="group bg-surface-card rounded-xl p-8 border border-surface-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl text-white">local_police</span>
+</div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="size-12 rounded-lg bg-navy-dark flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">local_police</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Uniformed Security</h3>
+<p class="text-text-muted mb-6 flex-grow">High-visibility deterrence for retail, corporate, and industrial sites. Our officers are trained in de-escalation and emergency response.</p>
+<a class="text-primary font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all" href="services.html#uniformed-security">
+                                Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Service Card 2 -->
+<div class="group bg-surface-card rounded-xl p-8 border border-surface-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl text-white">directions_car</span>
+</div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="size-12 rounded-lg bg-navy-dark flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">directions_car</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Mobile Patrol</h3>
+<p class="text-text-muted mb-6 flex-grow">Cost-effective randomized patrols for large perimeters, construction sites, and residential communities utilizing marked vehicles.</p>
+<a class="text-primary font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all" href="services.html#mobile-patrol">
+                                Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Service Card 3 -->
+<div class="group bg-surface-card rounded-xl p-8 border border-surface-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl text-white">person_apron</span>
+</div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="size-12 rounded-lg bg-navy-dark flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">person_apron</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Executive Protection</h3>
+<p class="text-text-muted mb-6 flex-grow">Discreet, highly skilled personal security details for VIPs, executives, and high-net-worth individuals requiring specialized care.</p>
+<a class="text-primary font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all" href="services.html#executive-protection">
+                                Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Service Card 4 -->
+<div class="group bg-surface-card rounded-xl p-8 border border-surface-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl text-white">apartment</span>
+</div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="size-12 rounded-lg bg-navy-dark flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">apartment</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Commercial Security</h3>
+<p class="text-text-muted mb-6 flex-grow">Access control and lobby ambassadors for Class A office buildings, ensuring a safe and professional environment for tenants.</p>
+<a class="text-primary font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all" href="services.html#commercial-security">
+                                Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Service Card 5 -->
+<div class="group bg-surface-card rounded-xl p-8 border border-surface-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl text-white">stadium</span>
+</div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="size-12 rounded-lg bg-navy-dark flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">stadium</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Event Security</h3>
+<p class="text-text-muted mb-6 flex-grow">Crowd management, access screening, and VIP handling for special events, concerts, and corporate gatherings.</p>
+<a class="text-primary font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all" href="services.html#special-event-security">
+                                Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Service Card 6 -->
+<div class="group bg-surface-card rounded-xl p-8 border border-surface-border hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl text-white">camera_outdoor</span>
+</div>
+<div class="relative z-10 flex flex-col h-full">
+<div class="size-12 rounded-lg bg-navy-dark flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">camera_outdoor</span>
+</div>
+<h3 class="text-xl font-bold text-white mb-3">Technology Solutions</h3>
+<p class="text-text-muted mb-6 flex-grow">Installation and monitoring of CCTV, alarm systems, and access control hardware to supplement physical guard services.</p>
+<a class="text-primary font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all" href="services.html#technology">
+                                Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 md:py-28 bg-surface-dark scroll-mt-28" id="careers">
+<div class="max-w-7xl mx-auto px-6">
+<div class="max-w-3xl">
+<span class="text-primary font-bold tracking-widest uppercase text-sm mb-2 block">Careers</span>
+<h2 class="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-4">Build a Career in Professional Security</h2>
+<p class="text-text-muted text-lg leading-relaxed mb-8">We’re always looking for disciplined, service-minded professionals. If you’re interested in joining our team in Houston, reach out and we’ll connect you with recruiting.</p>
+<a class="inline-flex items-center justify-center bg-primary hover:bg-primary-hover transition-colors text-white text-sm font-bold py-3 px-6 rounded-lg shadow-[0_0_15px_rgba(79,179,224,0.3)]" href="contact.html#proposal">Contact Recruiting</a>
+</div>
+</div>
+</section>
+<!-- CTA Strip -->
+<section class="bg-navy-dark py-16 px-6 relative overflow-hidden">
+<!-- Decorative pattern -->
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#4FB3E0 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="max-w-4xl mx-auto text-center relative z-10">
+<h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6">Secure Your Assets Today</h2>
+<p class="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">Don't wait for a security breach to happen. Contact Norris Protection for a comprehensive security assessment tailored to your needs.</p>
+<button class="bg-primary hover:bg-primary-hover text-white text-lg font-bold py-4 px-10 rounded-lg shadow-lg transition-transform transform hover:scale-105" data-href="contact.html#proposal">
+                    Get a Free Assessment
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-card border-t border-surface-border pt-16 pb-8">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+<!-- Brand Info -->
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-2 text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 6.44366C19.5418 6.44366 15.4203 7.06909 12.343 8.13948C10.8137 8.67141 9.43325 9.3505 8.39581 10.2036C7.37223 11.0454 6.44365 12.2684 6.44365 13.8546V34.1455C6.44365 36.1078 7.84205 37.5042 9.20848 38.3869C10.6502 39.3182 12.5808 40.0389 14.7429 40.5551C17.4164 41.1934 20.6027 41.5564 24 41.5564C27.3973 41.5564 30.5836 41.1934 33.2571 40.5551C35.4192 40.0389 37.3498 39.3182 38.7915 38.3869C40.158 37.5042 41.5563 36.1078 41.5563 34.1455V13.8546C41.5563 12.2684 40.6278 11.0454 39.6042 10.2036C38.5667 9.3505 37.1863 8.67141 35.657 8.13948C32.5797 7.06909 28.4582 6.44366 24 6.44366Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold tracking-tight uppercase">Norris Protection</h2>
+</div>
+<p class="text-text-muted text-sm leading-relaxed">
+                        Setting the standard for private security in Houston. Licensed, insured, and dedicated to your protection since 1993.
+                    </p>
+<div class="flex gap-4">
+<a class="size-10 rounded-full bg-surface-dark flex items-center justify-center text-text-muted hover:text-white hover:bg-navy-dark transition-all" href="https://www.linkedin.com/" rel="noreferrer" target="_blank">
+<span class="sr-only">LinkedIn</span>
+<svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path clip-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" fill-rule="evenodd"></path></svg>
+</a>
+<a class="size-10 rounded-full bg-surface-dark flex items-center justify-center text-text-muted hover:text-white hover:bg-navy-dark transition-all" href="https://www.facebook.com/" rel="noreferrer" target="_blank">
+<span class="sr-only">Facebook</span>
+<svg aria-hidden="true" class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path clip-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" fill-rule="evenodd"></path></svg>
+</a>
+</div>
+</div>
+<!-- Quick Links -->
+<div>
+<h3 class="text-white font-bold text-lg mb-6">Company</h3>
+<ul class="space-y-3">
+<li><a class="text-text-muted hover:text-primary transition-colors text-sm" href="index.html#about">About Us</a></li>
+<li><a class="text-text-muted hover:text-primary transition-colors text-sm" href="index.html#about">Leadership Team</a></li>
+<li><a class="text-text-muted hover:text-primary transition-colors text-sm" href="index.html#careers">Careers</a></li>
+<li><a class="text-text-muted hover:text-primary transition-colors text-sm" href="index.html#about">News &amp; Press</a></li>
+</ul>
+</div>
+<!-- Services Links -->
+<div>
+<h3 class="text-white font-bold text-lg mb-6">Services</h3>
+<ul class="space-y-3">
+<li><a class="text-text-muted hover:text-primary transition-colors text-sm" href="services.html#uniformed-security">Uniformed Security</a></li>
+<li><a class="text-text-muted hover:text-primary transition-colors text-sm" href="services.html#mobile-patrol">Mobile Patrol</a></li>
+<li><a class="text-text-muted hover:text-primary transition-colors text-sm" href="services.html#executive-protection">Executive Protection</a></li>
+<li><a class="text-text-muted hover:text-primary transition-colors text-sm" href="services.html#special-event-security">Event Security</a></li>
+</ul>
+</div>
+<!-- Contact -->
+<div>
+<h3 class="text-white font-bold text-lg mb-6">Contact Us</h3>
+<ul class="space-y-4">
+<li class="flex items-start gap-3 text-text-muted text-sm">
+<span class="material-symbols-outlined text-primary text-lg mt-0.5">location_on</span>
+<span>123 Security Plaza, Suite 400<br/>Houston, TX 77002</span>
+</li>
+<li class="flex items-center gap-3 text-text-muted text-sm">
+<span class="material-symbols-outlined text-primary text-lg">phone</span>
+<span>(713) 555-0123</span>
+</li>
+<li class="flex items-center gap-3 text-text-muted text-sm">
+<span class="material-symbols-outlined text-primary text-lg">mail</span>
+<span>info@norrisprotection.com</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="border-t border-surface-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-text-muted text-xs">© 2023 Norris Protection Security LLC. All rights reserved. TX DPS License #C123456</p>
+<div class="flex gap-6">
+<a class="text-text-muted hover:text-white text-xs" href="contact.html#privacy-policy">Privacy Policy</a>
+<a class="text-text-muted hover:text-white text-xs" href="contact.html#terms-of-service">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        (() => {
+            const enableDataHref = () => {
+                const elements = document.querySelectorAll("[data-href]");
+                elements.forEach((el) => {
+                    const href = el.getAttribute("data-href");
+                    if (!href) return;
+                    el.addEventListener("click", () => {
+                        window.location.href = href;
+                    });
+                    el.addEventListener("keydown", (e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            window.location.href = href;
+                        }
+                    });
+                    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+                    if (!el.hasAttribute("role")) el.setAttribute("role", "link");
+                });
+            };
+
+            const enableMobileMenu = () => {
+                const toggle = document.querySelector("[data-mobile-menu-toggle]");
+                const menu = document.getElementById("mobile-menu");
+                if (!toggle || !menu) return;
+
+                const setExpanded = (expanded) => {
+                    toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+                    const openIcon = toggle.querySelector('[data-mobile-menu-icon="open"]');
+                    const closeIcon = toggle.querySelector('[data-mobile-menu-icon="close"]');
+                    if (openIcon) openIcon.classList.toggle("hidden", expanded);
+                    if (closeIcon) closeIcon.classList.toggle("hidden", !expanded);
+                };
+
+                toggle.addEventListener("click", () => {
+                    const isHidden = menu.classList.contains("hidden");
+                    menu.classList.toggle("hidden", !isHidden);
+                    setExpanded(isHidden);
+                });
+
+                menu.querySelectorAll("a").forEach((link) => {
+                    link.addEventListener("click", () => {
+                        menu.classList.add("hidden");
+                        setExpanded(false);
+                    });
+                });
+            };
+
+            enableDataHref();
+            enableMobileMenu();
+        })();
+    </script>
+</body></html>
